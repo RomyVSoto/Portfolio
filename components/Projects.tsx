@@ -11,7 +11,19 @@ import useEmblaCarousel from "embla-carousel-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Projects = [
+type Project = {
+  number: string;
+  category: string;
+  name: string;
+  description: string;
+  technologies: string[];
+  image: string;
+  // Leave a link out when there is nothing public behind it.
+  liveView?: string;
+  github?: string;
+};
+
+const Projects: Project[] = [
   {
     number: "01",
     category: "Appointment Booking",
@@ -20,7 +32,7 @@ const Projects = [
       "Full-stack appointment booking system with authentication, Google OAuth, and role-based access control. Clients book and manage appointments while admins control services, schedules, and availability.",
     technologies: [
       "Next.js", "TypeScript", "Supabase", "Supabase Auth",
-      "Google OAuth", "TailwindCSS", "React Query", "Zod", "React Hook Form",
+      "Google OAuth", "TailwindCSS", "React Query", "Zod",
     ],
     image: "/BookIt.png",
     liveView: "https://book-it-drab.vercel.app/",
@@ -35,7 +47,6 @@ const Projects = [
     technologies: ["Next.js", "JavaScript", "TailwindCSS", "Node.js", "Nodemailer"],
     image: "/GCL.png",
     liveView: "https://www.globalclink.com/",
-    github: "https://github.com/RomyVSoto/GCL-Webpage",
   },
   {
     number: "03",
@@ -49,7 +60,7 @@ const Projects = [
     ],
     image: "/WeatherApp.png",
     liveView: "https://weather-app-phi-seven-33.vercel.app/",
-    github: "https://github.com/RomyVSoto/Weather-App",
+    github: "https://github.com/RomyVSoto/WeatherApp",
   },
   {
     number: "04",
@@ -62,7 +73,6 @@ const Projects = [
       "TailwindCSS", "Shadcn UI", "React Query", "Recharts", "Zod",
     ],
     image: "/SplitSync.png",
-    liveView: "https://split-sync-mu.vercel.app/",
     github: "https://github.com/RomyVSoto/SplitSync",
   },
   {
@@ -80,8 +90,6 @@ const Projects = [
     github: "https://github.com/RomyVSoto/task-flow",
   },
 ];
-
-type Project = (typeof Projects)[number];
 
 const linkClass =
   "text-xs hover:text-accent-text flex items-center underline underline-offset-6 decoration-text-faint hover:decoration-accent transition-all duration-75";
@@ -128,24 +136,28 @@ function ProjectCard({ project }: { project: Project }) {
             {project.description}
           </p>
           <div className="flex gap-5">
-            <a
-              href={project.liveView}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
-              VIEW LIVE <ExternalLink aria-hidden className="w-4 h-4 ml-1" />
-              <span className="sr-only">: {project.name} (opens in a new tab)</span>
-            </a>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
-              GITHUB <ExternalLink aria-hidden className="w-4 h-4 ml-1" />
-              <span className="sr-only">: {project.name} source code (opens in a new tab)</span>
-            </a>
+            {project.liveView && (
+              <a
+                href={project.liveView}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                VIEW LIVE <ExternalLink aria-hidden className="w-4 h-4 ml-1" />
+                <span className="sr-only">: {project.name} (opens in a new tab)</span>
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                GITHUB <ExternalLink aria-hidden className="w-4 h-4 ml-1" />
+                <span className="sr-only">: {project.name} source code (opens in a new tab)</span>
+              </a>
+            )}
           </div>
         </div>
 
